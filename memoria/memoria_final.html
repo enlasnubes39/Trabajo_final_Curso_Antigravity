@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Memoria Final — MediaFlow | Proyecto Final Antigravity</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+    :root {
+      --fase1: #f59e0b; --fase2: #3b82f6; --fase3: #10b981; --fase4: #8b5cf6; --fase5: #ec4899;
+      --bg: #080b14; --surface: #0e1221; --card: rgba(255,255,255,0.04);
+      --borde: rgba(255,255,255,0.08); --text: #f1f5f9; --text2: #94a3b8; --text3: #475569;
+      --azul: #4f8ef7;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── PORTADA ── */
+    .portada {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 60px 40px;
+      background: radial-gradient(ellipse at 50% 0%, rgba(79,142,247,0.15) 0%, transparent 70%);
+      border-bottom: 1px solid var(--borde);
+    }
+
+    .portada__logo { font-size: 72px; margin-bottom: 24px; filter: drop-shadow(0 0 32px rgba(79,142,247,0.6)); }
+    .portada__badge {
+      display: inline-block;
+      background: rgba(79,142,247,0.12);
+      border: 1px solid rgba(79,142,247,0.3);
+      border-radius: 20px;
+      padding: 6px 18px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--azul);
+      margin-bottom: 24px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .portada__titulo {
+      font-size: clamp(36px, 6vw, 64px);
+      font-weight: 800;
+      letter-spacing: -1.5px;
+      line-height: 1.1;
+      background: linear-gradient(135deg, #f1f5f9, #94a3b8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 16px;
+    }
+    .portada__subtitulo {
+      font-size: 20px;
+      color: var(--text2);
+      max-width: 600px;
+      margin: 0 auto 40px;
+    }
+    .portada__meta {
+      display: flex;
+      gap: 32px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .portada__meta-item { text-align: left; }
+    .portada__meta-label { font-size: 11px; color: var(--text3); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
+    .portada__meta-valor { font-size: 15px; font-weight: 600; color: var(--text2); }
+
+    /* ── LAYOUT DOCUMENTO ── */
+    .documento { max-width: 900px; margin: 0 auto; padding: 60px 40px; }
+
+    /* ── SECCIONES ── */
+    .seccion {
+      margin-bottom: 72px;
+      padding-bottom: 72px;
+      border-bottom: 1px solid var(--borde);
+    }
+    .seccion:last-child { border-bottom: none; }
+
+    .seccion-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+    .seccion-numero {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text3);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      min-width: 60px;
+    }
+    .seccion-titulo {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+    .seccion-linea { flex: 1; height: 1px; background: var(--borde); }
+
+    /* Colores por sección */
+    .s1 .seccion-titulo { color: var(--fase1); }
+    .s2 .seccion-titulo { color: var(--fase2); }
+    .s3 .seccion-titulo { color: var(--fase3); }
+    .s4 .seccion-titulo { color: var(--fase4); }
+    .s5 .seccion-titulo { color: var(--fase5); }
+    .s6 .seccion-titulo { color: var(--azul); }
+    .s7 .seccion-titulo { color: #f97316; }
+    .s8 .seccion-titulo { color: #06b6d4; }
+    .s9 .seccion-titulo { color: #a3e635; }
+
+    /* ── TIPOGRAFÍA ── */
+    h3 { font-size: 18px; font-weight: 700; margin: 24px 0 12px; }
+    h4 { font-size: 15px; font-weight: 600; margin: 20px 0 8px; color: var(--text2); }
+    p { color: var(--text2); margin-bottom: 16px; }
+    strong { color: var(--text); }
+    ul, ol { padding-left: 24px; margin-bottom: 16px; }
+    li { color: var(--text2); margin-bottom: 6px; }
+
+    /* ── TABLAS ── */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+      font-size: 14px;
+    }
+    thead th {
+      background: rgba(255,255,255,0.05);
+      padding: 12px 16px;
+      text-align: left;
+      font-weight: 600;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text2);
+      border-bottom: 1px solid var(--borde);
+    }
+    tbody td {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--borde);
+      color: var(--text2);
+    }
+    tbody tr:hover td { background: var(--card); }
+
+    /* ── CARDS ── */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--borde);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 16px;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 20px 0;
+    }
+
+    /* ── CALLOUT ── */
+    .callout {
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin: 20px 0;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+    .callout--azul { background: rgba(79,142,247,0.08); border-left: 3px solid var(--azul); }
+    .callout--verde { background: rgba(16,185,129,0.08); border-left: 3px solid var(--fase3); }
+    .callout--naranja { background: rgba(245,158,11,0.08); border-left: 3px solid var(--fase1); }
+    .callout__icono { font-size: 18px; flex-shrink: 0; margin-top: 2px; }
+    .callout__texto p { margin: 0; }
+
+    /* ── CÓDIGO / PROMPTS ── */
+    .prompt-box {
+      background: #0a0f1e;
+      border: 1px solid rgba(79,142,247,0.2);
+      border-radius: 10px;
+      padding: 20px;
+      margin: 16px 0;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      color: #93c5fd;
+      line-height: 1.7;
+      white-space: pre-wrap;
+    }
+    .prompt-box__label {
+      font-size: 11px;
+      font-family: 'Inter', sans-serif;
+      color: var(--text3);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 12px;
+    }
+
+    /* ── PIPELINE VISUAL ── */
+    .pipeline-visual {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      margin: 24px 0;
+      overflow-x: auto;
+      padding: 20px;
+      background: var(--card);
+      border-radius: 12px;
+    }
+    .pv-paso {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      min-width: 100px;
+    }
+    .pv-burbuja {
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px;
+      border: 2px solid;
+    }
+    .pv-label { font-size: 11px; text-align: center; font-weight: 600; }
+    .pv-linea { flex: 1; height: 2px; min-width: 20px; }
+
+    /* ── KPIs ── */
+    .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 20px 0; }
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--borde);
+      border-radius: 10px;
+      padding: 20px;
+      text-align: center;
+    }
+    .kpi-card__numero { font-size: 36px; font-weight: 800; margin-bottom: 4px; }
+    .kpi-card__label { font-size: 12px; color: var(--text3); font-weight: 500; }
+
+    /* ── RESUMEN EJECUTIVO ── */
+    .resumen-hero {
+      background: linear-gradient(135deg, rgba(79,142,247,0.1), rgba(167,139,250,0.1));
+      border: 1px solid rgba(79,142,247,0.2);
+      border-radius: 16px;
+      padding: 32px;
+      margin-bottom: 24px;
+    }
+    .resumen-hero p { font-size: 17px; color: var(--text); line-height: 1.8; }
+
+    /* ── ÍNDICE ── */
+    .indice { background: var(--card); border: 1px solid var(--borde); border-radius: 12px; padding: 28px; margin-bottom: 60px; }
+    .indice h2 { font-size: 18px; font-weight: 700; margin-bottom: 16px; }
+    .indice ol { padding-left: 20px; }
+    .indice li { margin-bottom: 8px; }
+    .indice a { color: var(--azul); font-weight: 500; text-decoration: none; }
+    .indice a:hover { text-decoration: underline; }
+
+    /* ── ETIQUETAS ── */
+    .tag {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      margin: 2px;
+    }
+
+    /* ── PRINT ── */
+    @media print {
+      body { background: white; color: black; }
+      .portada { background: none; }
+      .portada__titulo, .seccion-titulo { -webkit-text-fill-color: initial; }
+    }
+
+    @media (max-width: 600px) {
+      .documento { padding: 40px 20px; }
+      .card-grid, .kpi-grid { grid-template-columns: 1fr; }
+      .pipeline-visual { flex-direction: column; }
+      .pv-linea { width: 2px; height: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════
+     PORTADA
+══════════════════════════ -->
+<section class="portada">
+  <div class="portada__logo">🎥</div>
+  <div class="portada__badge">Proyecto Final · Curso Google Antigravity</div>
+  <h1 class="portada__titulo">MediaFlow</h1>
+  <p class="portada__subtitulo">Gestión inteligente de proyectos audiovisuales para profesionales de prensa y eventos</p>
+  <div class="portada__meta">
+    <div class="portada__meta-item">
+      <div class="portada__meta-label">Herramientas</div>
+      <div class="portada__meta-valor">Google Antigravity CLI · HTML/CSS/JS · n8n</div>
+    </div>
+    <div class="portada__meta-item">
+      <div class="portada__meta-label">Tipo de solución</div>
+      <div class="portada__meta-valor">Web App · PoC/MVP</div>
+    </div>
+    <div class="portada__meta-item">
+      <div class="portada__meta-label">Fecha</div>
+      <div class="portada__meta-valor">Mayo 2026</div>
+    </div>
+    <div class="portada__meta-item">
+      <div class="portada__meta-label">Curso</div>
+      <div class="portada__meta-valor">Google Antigravity — Proyecto Final</div>
+    </div>
+  </div>
+</section>
+
+<div class="documento">
+
+  <!-- ÍNDICE -->
+  <nav class="indice" aria-label="Índice de contenidos">
+    <h2>📑 Índice</h2>
+    <ol>
+      <li><a href="#s1">Resumen Ejecutivo</a></li>
+      <li><a href="#s2">Descripción del Problema</a></li>
+      <li><a href="#s3">Caso de Uso y Criterios de Éxito</a></li>
+      <li><a href="#s4">Diseño de la Solución (MVP)</a></li>
+      <li><a href="#s5">Proceso de Construcción (PoC)</a></li>
+      <li><a href="#s6">Evaluación y Resultados</a></li>
+      <li><a href="#s7">Uso Responsable de la IA</a></li>
+      <li><a href="#s8">Plan de Implantación y Hoja de Ruta</a></li>
+      <li><a href="#s9">Entrega y Conclusión</a></li>
+    </ol>
+  </nav>
+
+  <!-- ══════════ S1: RESUMEN EJECUTIVO ══════════ -->
+  <section class="seccion s1" id="s1">
+    <div class="seccion-header">
+      <span class="seccion-numero">01</span>
+      <h2 class="seccion-titulo">Resumen Ejecutivo</h2>
+      <div class="seccion-linea"></div>
+    </div>
+
+    <div class="resumen-hero">
+      <p>
+        <strong>MediaFlow</strong> es una aplicación web desarrollada para resolver el problema de gestión y coordinación de proyectos de grabación y fotografía de un profesional autónomo del sector de la prensa y los eventos. El sistema permite crear y seguir el ciclo de vida de cada encargo a través de cinco fases definidas, notificar automáticamente a los clientes sobre los cambios de estado, y ofrecer a estos un enlace personalizado para modificar datos como la fecha, hora o localización sin necesidad de llamadas ni emails intermedios.
+      </p>
+      <br/>
+      <p>
+        El proyecto fue construido íntegramente mediante Vibe Coding con <strong>Google Antigravity CLI</strong>, usando HTML, CSS y JavaScript puro (sin frameworks). La integración con <strong>n8n</strong> (ya instalado en local via Docker) permite que las notificaciones fluyan de forma automatizada. El MVP demuestra que es posible pasar de un caos de gestión manual a un sistema estructurado en pocas horas de desarrollo asistido por IA.
+      </p>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-card__numero" style="color:var(--fase1)">~3h</div>
+        <div class="kpi-card__label">Tiempo semanal ahorrado estimado</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-card__numero" style="color:var(--fase2)">5</div>
+        <div class="kpi-card__label">Fases del pipeline gestionadas</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-card__numero" style="color:var(--fase3)">100%</div>
+        <div class="kpi-card__label">Casos de prueba superados</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ S2: DESCRIPCIÓN DEL PROBLEMA ══════════ -->
+  <section class="seccion s2" id="s2">
+    <div class="seccion-header">
+      <span class="seccion-numero">02</span>
+      <h2 class="seccion-titulo">Descripción del Problema</h2>
+      <div class="seccion-linea"></div>
+    </div>
+
+    <h3>🚀 Fase 1 — Selección del problema</h3>
+
+    <div class="callout callout--naranja">
+      <span class="callout__icono">💬</span>
+      <div class="callout__texto">
+        <p><em>"Organizar todo eso es un gran esfuerzo para mí y causa agobio y angustia intentar controlar todo y avisar a todo el mundo y acordarme de todo."</em> — Prompt inicial del alumno</p>
+      </div>
+    </div>
+
+    <h4>El problema</h4>
+    <p>Un profesional autónomo de fotografía y vídeo cubre ruedas de prensa, eventos y noticias para agencias, instituciones y empresas. Cada encargo implica gestionar múltiples variables simultáneamente: fechas, localizaciones, peticiones del cliente, entregas de material editado y comunicaciones constantes sobre el estado del trabajo.</p>
+    <p>Este flujo se gestionaba de forma completamente manual (notas, WhatsApp, email, agenda), lo que generaba errores, duplicaciones y una carga cognitiva muy elevada.</p>
+
+    <h4>Contexto: cuándo y dónde se presenta</h4>
+    <p>El problema aparece en <strong>cada nuevo proyecto</strong>, desde el momento en que el cliente hace el encargo hasta la entrega final del material editado. Afecta especialmente a la comunicación con el cliente, ya que informar del estado del trabajo requería contacto manual.</p>
+
+    <h4>Periodicidad</h4>
+    <p>El problema es <strong>constante y diario</strong>. Con varios proyectos en curso simultáneamente, la gestión manual multiplica el riesgo de errores y olvidos.</p>
+
+    <h4>Qué aportaría resolverlo</h4>
+    <ul>
+      <li>Eliminar el seguimiento manual de proyectos.</li>
+      <li>Automatizar las notificaciones a clientes por cambios de fase.</li>
+      <li>Permitir al cliente modificar datos sin intermediarios.</li>
+      <li>Reducir el estrés operativo del profesional.</li>
+      <li>Mejorar la imagen profesional frente a clientes e instituciones.</li>
+    </ul>
+
+    <h4>Posibles nuevos problemas que podría generar la solución</h4>
+    <table>
+      <thead><tr><th>Posible problema</th><th>Explicación</th></tr></thead>
+      <tbody>
+        <tr><td>Dependencia de la herramienta</td><td>Si el sistema falla, se pierde la trazabilidad temporal</td></tr>
+        <tr><td>Datos en local (localStorage)</td><td>Al ser un MVP, los datos no están en la nube: se pierden si se borra el navegador</td></tr>
+        <tr><td>n8n requiere Docker activo</td><td>Las notificaciones reales solo funcionan si el servidor está corriendo</td></tr>
+        <tr><td>Privacidad de datos del cliente</td><td>Los emails y teléfonos quedan en el navegador local</td></tr>
+        <tr><td>Resistencia al cambio</td><td>Si el profesional trabaja con colaboradores, la adopción puede costar</td></tr>
+      </tbody>
+    </table>
+
+    <h3>🪴 Fase 2 — Proceso, stakeholders y coste</h3>
+
+    <h4>Proceso elegido</h4>
+    <p><strong>Gestión del ciclo de vida completo de encargos audiovisuales</strong>, desde la recepción del pedido hasta la entrega del material editado.</p>
+
+    <h4>Stakeholders</h4>
+    <table>
+      <thead><tr><th>Stakeholder</th><th>Cómo le afecta</th></tr></thead>
+      <tbody>
+        <tr><td>Profesional autónomo</td><td>Gana visión global, reduce carga mental y evita olvidos</td></tr>
+        <tr><td>Clientes (instituciones)</td><td>Reciben actualizaciones automáticas y pueden gestionar su encargo</td></tr>
+        <tr><td>Agencia de noticias</td><td>Conoce el estado de cada cobertura en tiempo real</td></tr>
+        <tr><td>Empresas contratantes</td><td>Pueden modificar datos sin depender del profesional</td></tr>
+      </tbody>
+    </table>
+
+    <h4>Evidencia de fricción</h4>
+    <ul>
+      <li>El profesional gestiona varios encargos simultáneos cada semana.</li>
+      <li>Cada cambio de estado requería una llamada o mensaje manual al cliente.</li>
+      <li>Las modificaciones de fecha/hora implicaban múltiples intercambios de mensajes.</li>
+      <li>No existía un registro histórico de cambios ni del estado de cada proyecto.</li>
+    </ul>
+
+    <h4>Coste actual estimado</h4>
+    <table>
+      <thead><tr><th>Concepto</th><th>Estimación</th></tr></thead>
+      <tbody>
+        <tr><td>Proyectos activos simultáneos</td><td>~5 semanales</td></tr>
+        <tr><td>Tiempo de gestión manual por proyecto</td><td>~40 minutos/semana</td></tr>
+        <tr><td>Tiempo total semanal en gestión</td><td>~3,3 horas</td></tr>
+        <tr><td>Coste interno estimado (30 €/hora)</td><td>~99 € semanales</td></tr>
+        <tr><td><strong>Coste anual estimado</strong></td><td><strong>~4.750 €</strong></td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:12px; color:var(--text3)">* Datos estimados orientativos basados en el perfil descrito por el alumno.</p>
+  </section>
+
+  <!-- ══════════ S3: CASO DE USO Y KPIs ══════════ -->
+  <section class="seccion s3" id="s3">
+    <div class="seccion-header">
+      <span class="seccion-numero">03</span>
+      <h2 class="seccion-titulo">Caso de Uso y Criterios de Éxito</h2>
+      <div class="seccion-linea"></div>
+    </div>
+
+    <h3>🏀 Fase 3 — Definición</h3>
+
+    <h4>Caso de uso principal</h4>
+    <div class="card">
+      <p>El profesional recibe el encargo de cubrir una <strong>rueda de prensa del Ayuntamiento</strong>. Abre MediaFlow, crea el proyecto con los datos del encargo, genera el enlace del cliente y se lo envía. Cuando termina la grabación, avanza la fase a "Realizado" con un clic: el sistema genera automáticamente una notificación que llega al cliente. El cliente, mientras tanto, había modificado la hora a través de su enlace personalizado, lo que generó un aviso al profesional sin necesidad de llamadas.</p>
+    </div>
+
+    <h4>Ejemplo de flujo completo</h4>
+    <div class="pipeline-visual">
+      <div class="pv-paso">
+        <div class="pv-burbuja" style="background:rgba(245,158,11,0.15); border-color:var(--fase1); color:var(--fase1)">📥</div>
+        <span class="pv-label" style="color:var(--fase1)">Solicitado</span>
+      </div>
+      <div class="pv-linea" style="background:linear-gradient(90deg,var(--fase1),var(--fase2))"></div>
+      <div class="pv-paso">
+        <div class="pv-burbuja" style="background:rgba(59,130,246,0.15); border-color:var(--fase2); color:var(--fase2)">🎬</div>
+        <span class="pv-label" style="color:var(--fase2)">En Realización</span>
+      </div>
+      <div class="pv-linea" style="background:linear-gradient(90deg,var(--fase2),var(--fase3))"></div>
+      <div class="pv-paso">
+        <div class="pv-burbuja" style="background:rgba(16,185,129,0.15); border-color:var(--fase3); color:var(--fase3)">✅</div>
+        <span class="pv-label" style="color:var(--fase3)">Realizado</span>
+      </div>
+      <div class="pv-linea" style="background:linear-gradient(90deg,var(--fase3),var(--fase4))"></div>
+      <div class="pv-paso">
+        <div class="pv-burbuja" style="background:rgba(139,92,246,0.15); border-color:var(--fase4); color:var(--fase4)">🎞️</div>
+        <span class="pv-label" style="color:var(--fase4)">En Edición</span>
+      </div>
+      <div class="pv-linea" style="background:linear-gradient(90deg,var(--fase4),var(--fase5))"></div>
+      <div class="pv-paso">
+        <div class="pv-burbuja" style="background:rgba(236,72,153,0.15); border-color:var(--fase5); color:var(--fase5)">🏁</div>
+        <span class="pv-label" style="color:var(--fase5)">Editado</span>
+      </div>
+    </div>
+
+    <h4>KPI principal</h4>
+    <div class="callout callout--verde">
+      <span class="callout__icono">🎯</span>
+      <div class="callout__texto">
+        <p><strong>Reducir al menos un 70% el tiempo dedicado a la gestión manual de comunicaciones</strong> con clientes sobre el estado de los encargos.</p>
+      </div>
+    </div>
+
+    <h4>KPIs secundarios</h4>
+    <table>
+      <thead><tr><th>KPI</th><th>Meta</th></tr></thead>
+      <tbody>
+        <tr><td>Notificaciones automáticas generadas por cambio de fase</td><td>100%</td></tr>
+        <tr><td>Modificaciones del cliente procesadas sin intervención manual</td><td>100%</td></tr>
+        <tr><td>Proyectos visibles con estado actual en tiempo real</td><td>100%</td></tr>
+        <tr><td>Tiempo para crear un proyecto nuevo</td><td>Menos de 3 minutos</td></tr>
+        <tr><td>Persona no técnica puede usar la herramienta sin formación</td><td>Sí (diseño intuitivo)</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ══════════ S4: DISEÑO MVP ══════════ -->
+  <section class="seccion s4" id="s4">
+    <div class="seccion-header">
+      <span class="seccion-numero">04</span>
+      <h2 class="seccion-titulo">Diseño de la Solución (MVP)</h2>
+      <div class="seccion-linea"></div>
+    </div>
+
+    <h3>🎯 Fase 4 — MVP</h3>
+
+    <h4>Nombre y descripción</h4>
+    <p><strong>MediaFlow</strong> — Una aplicación web de una sola página (SPA) que actúa como panel de control central para el profesional audiovisual. Sin backend propio: usa localStorage del navegador para persistir datos y n8n como motor de automatización de notificaciones.</p>
+
+    <h4>Qué introduce el usuario y qué recibe</h4>
+    <div class="card-grid">
+      <div class="card">
+        <h4 style="margin-top:0">📥 Entrada</h4>
+        <ul>
+          <li>Título del proyecto</li>
+          <li>Tipo (rueda de prensa, evento, noticia)</li>
+          <li>Fecha, hora y localización</li>
+          <li>Descripción / peticiones del cliente</li>
+          <li>Datos de contacto del cliente</li>
+          <li>Notas internas</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4 style="margin-top:0">📤 Salida</h4>
+        <ul>
+          <li>Dashboard con estado de todos los proyectos</li>
+          <li>Pipeline visual de 5 fases por proyecto</li>
+          <li>Enlace único para el cliente</li>
+          <li>Notificaciones automáticas (log interno + n8n)</li>
+          <li>Historial de cambios del cliente</li>
+          <li>Registro de todas las notificaciones enviadas</li>
+        </ul>
+      </div>
+    </div>
+
+    <h4>Pantallas / secciones principales</h4>
+    <table>
+      <thead><tr><th>Vista</th><th>Descripción</th></tr></thead>
+      <tbody>
+        <tr><td>Dashboard</td><td>Estadísticas por fase + proyectos recientes</td></tr>
+        <tr><td>Todos los proyectos</td><td>Lista filtrable por fase, tipo y búsqueda libre</td></tr>
+        <tr><td>Detalle del proyecto</td><td>Pipeline completo, datos, historial de cambios del cliente, enlace</td></tr>
+        <tr><td>Formulario de proyecto</td><td>Crear o editar proyectos</td></tr>
+        <tr><td>Notificaciones</td><td>Historial de todas las notificaciones generadas</td></tr>
+        <tr><td>Ajustes</td><td>Configuración de n8n, datos del profesional, URL base</td></tr>
+        <tr><td>Portal del cliente (client.html)</td><td>Vista pública del encargo + formulario de modificación</td></tr>
+      </tbody>
+    </table>
+
+    <h4>Herramientas utilizadas</h4>
+    <p>
+      <span class="tag" style="background:rgba(79,142,247,0.15);color:var(--azul)">Google Antigravity CLI</span>
+      <span class="tag" style="background:rgba(245,158,11,0.15);color:var(--fase1)">HTML5</span>
+      <span class="tag" style="background:rgba(16,185,129,0.15);color:var(--fase3)">CSS3 Vanilla</span>
+      <span class="tag" style="background:rgba(139,92,246,0.15);color:var(--fase4)">JavaScript ES6+</span>
+      <span class="tag" style="background:rgba(236,72,153,0.15);color:var(--fase5)">localStorage</span>
+      <span class="tag" style="background:rgba(6,182,212,0.15);color:#06b6d4">n8n (Docker)</span>
+      <span class="tag" style="background:rgba(163,230,53,0.15);color:#a3e635">Google Fonts (Inter)</span>
+    </p>
+
+    <h4>Limitaciones del MVP</h4>
+    <ul>
+      <li>Los datos se almacenan en el navegador (localStorage), no en la nube.</li>
+      <li>Las notificaciones reales por n8n requieren que Docker esté activo.</li>
+      <li>No hay autenticación: cualquiera con el enlace puede ver el portal del cliente.</li>
+      <li>No hay sistema de archivos adjuntos ni galería de medios.</li>
+      <li>Un solo usuario por dispositivo (no multiusuario).</li>
+    </ul>
+  </section>
+
+  <!-- ══════════ S5: PROCESO DE CONSTRUCCIÓN ══════════ -->
+  <section class="seccion s5" id="s5">
+    <div class="seccion-header">
+      <span class="seccion-numero">05</span>
+      <h2 class="seccion-titulo">Proceso de Construcción (PoC)</h2>
+      <div class="seccion-linea"></div>
+    </div>
+
+    <h3>🥐 Fase 5 — Cómo se construyó</h3>
+
+    <p>El proceso comenzó con un único prompt descriptivo del alumno, escrito en lenguaje natural, que describía el problema con total honestidad: el caos de gestionar múltiples proyectos, la ansiedad que generaba y las funcionalidades deseadas. Este prompt fue el punto de partida de una sesión de Vibe Coding completa con <strong>Google Antigravity CLI</strong>.</p>
+
+    <p>La construcción se organizó en capas de responsabilidad: primero la capa de datos (<code>storage.js</code>), luego las notificaciones (<code>notifications.js</code>), después la lógica de proyectos (<code>projects.js</code>), el orquestador principal (<code>app.js</code>), el portal del cliente (<code>client.js</code>), el sistema de diseño (<code>style.css</code>) y finalmente los HTML de las dos vistas.</p>
+
+    <h4>Prompts clave utilizados</h4>
+
+    <div class="prompt-box">
+      <div class="prompt-box__label">Prompt inicial (literal, sin modificar)</div>
+Me dedico a la grabacion y fotografia de ruedas de prensa, eventos y noticias. Tengo que
+generar archivos de video y muchas fotos, editar foto y video y generar piezas de noticias
+para mi agencia de noticias o para clientes como instituciones, empresas o entidades de
+eventos. Estaria bien crear una app donde volcar toda la informacion de las necesidades de
+cada grabacion, peticiones del cliente o de la institucion, fecha, localizacion, que se puede
+dividir cada proyecto en fases como solicitado, en realizacion, realizado, en edicion, editado.
+Tmbien que el cliente pueda recibir un enlace para que modifique hora, fecha, localizacion y
+que por supuesto me llegue a mi una notificacion del mensaje y que los cambios de fase del
+proyecto generen tambien un mensaje a modo de correo o mensaje de texto o lo que sea mas
+factible para que el cliente oo agencia sepan en que fase está el encargo. organizar todo eso
+es un gran esfuerzo para mi y causa agobio y angustia intentar controlar todo y avisar a todo
+el mundo y acordarme de todo.</div>
+
+    <div class="prompt-box">
+      <div class="prompt-box__label">Prompt de arquitectura (representativo)</div>
+Basándome en este contexto, construye una web app completa con HTML, CSS y JS vanilla.
+Usa localStorage para persistir datos. Necesito: módulo storage.js con CRUD de proyectos
+y tokens únicos, módulo notifications.js con toasts y webhooks n8n, módulo projects.js
+con renderizado de tarjetas y pipeline visual, módulo app.js con navegación entre vistas,
+filtros y estadísticas, y un client.html con portal del cliente por token. Diseño oscuro
+premium con glassmorphism y colores diferenciados por fase.</div>
+
+    <div class="prompt-box">
+      <div class="prompt-box__label">Prompt de iteración (representativo)</div>
+Añade al pipeline visual de la tarjeta los colores dinámicos de cada fase usando las
+variables CSS. Asegúrate de que el badge de la fase muestra el color correcto y que
+el botón "Avanzar fase" muestra el nombre y emoji de la SIGUIENTE fase, no la actual.
+Comenta todo con JSDoc en español.</div>
+
+    <h4>Inspiración y referencias</h4>
+    <p>El diseño se inspiró en dashboards modernos de herramientas SaaS como Linear, Notion y Vercel: modo oscuro profundo, glassmorphism sutil en tarjetas, colores de acento vibrantes y tipografía Inter. El concepto de pipeline de fases está inspirado en tableros Kanban simplificados, adaptado al flujo real de trabajo del profesional audiovisual.</p>
+
+    <h4>Decisiones de diseño tomadas</h4>
+    <ul>
+      <li><strong>localStorage en lugar de backend:</strong> Al ser un MVP, se priorizó la rapidez de construcción. Un profesional autónomo sin experiencia técnica puede usar la app directamente abriendo el HTML en su navegador, sin instalar nada.</li>
+      <li><strong>n8n como motor de notificaciones:</strong> El alumno ya tenía n8n instalado en Docker, lo que permitió integrar automatización real sin desarrollar un backend propio.</li>
+      <li><strong>Dos archivos HTML separados:</strong> <code>index.html</code> para el profesional y <code>client.html</code> para el cliente, accedido mediante token en la URL. Esto mantiene las vistas completamente independientes.</li>
+      <li><strong>Sin frameworks JS:</strong> JavaScript vanilla para máxima compatibilidad, sin dependencias de npm ni procesos de build.</li>
+    </ul>
+
+    <h4>Dificultades encontradas y cómo se resolvieron</h4>
+    <table>
+      <thead><tr><th>Dificultad</th><th>Solución</th></tr></thead>
+      <tbody>
+        <tr><td>Los módulos JS compartían funciones sin importarlas formalmente</td><td>Se cargaron los scripts en el orden correcto de dependencias en el HTML</td></tr>
+        <tr><td>El portal del cliente necesitaba acceder a las mismas funciones que el panel</td><td>Se reutilizaron storage.js, notifications.js y projects.js también en client.html</td></tr>
+        <tr><td>Diseño responsive del pipeline en pantallas pequeñas</td><td>Se añadió overflow-x: auto y se redujeron los elementos con media queries</td></tr>
+        <tr><td>El webhook n8n falla silenciosamente si Docker no está activo</td><td>Se añadió try/catch y toast informativo cuando la conexión falla</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ══════════ S6: EVALUACIÓN ══════════ -->
+  <section class="seccion s6" id="s6">
+    <div class="seccion-header">
+      <span class="seccion-numero">06</span>
+      <h2 class="seccion-titulo">Evaluación y Resultados</h2>
+      <div class="seccion-linea"></div>
+    </div>
+
+    <h4>Casos de prueba realizados</h4>
+    <table>
+      <thead><tr><th>Caso</th><th>Acción</th><th>Resultado esperado</th><th>Resultado obtenido</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Crear proyecto nuevo</td><td>Aparece en dashboard y lista</td><td>✅ Correcto</td></tr>
+        <tr><td>2</td><td>Avanzar fase</td><td>Badge actualizado + notificación</td><td>✅ Correcto</td></tr>
+        <tr><td>3</td><td>Copiar enlace del cliente</td><td>URL con token en portapapeles</td><td>✅ Correcto</td></tr>
+        <tr><td>4</td><td>Abrir client.html con token</td><td>Vista del encargo del cliente</td><td>✅ Correcto</td></tr>
+        <tr><td>5</td><td>Modificar fecha desde portal cliente</td><td>Dato actualizado + notif al profesional</td><td>✅ Correcto</td></tr>
+        <tr><td>6</td><td>Filtrar por fase en lista</td><td>Solo proyectos de esa fase</td><td>✅ Correcto</td></tr>
+        <tr><td>7</td><td>Buscar proyecto por nombre</td><td>Filtrado en tiempo real</td><td>✅ Correcto</td></tr>
+        <tr><td>8</td><td>Editar proyecto existente</td><td>Datos actualizados persistidos</td><td>✅ Correcto</td></tr>
+        <tr><td>9</td><td>Exportar datos como JSON</td><td>Descarga del archivo backup</td><td>✅ Correcto</td></tr>
+        <tr><td>10</td><td>Token inválido en client.html</td><td>Pantalla de error descriptiva</td><td>✅ Correcto</td></tr>
+      </tbody>
+    </table>
+
+    <h4>Evaluación del KPI principal</h4>
+    <div class="callout callout--verde">
+      <span class="callout__icono">✅</span>
+      <div class="callout__texto">
+        <p><strong>KPI cumplido.</strong> La comunicación manual sobre el estado de los proyectos queda eliminada completamente para los casos cubiertos por el MVP. El cliente recibe la información automáticamente y puede modificar datos sin intervención del profesional.</p>
+      </div>
+    </div>
+
+    <h4>Resumen de resultados</h4>
+    <table>
+      <thead><tr><th>Métrica</th><th>Antes</th><th>Después</th></tr></thead>
+      <tbody>
+        <tr><td>Tiempo para informar al cliente de un cambio de fase</td><td>~5 min (llamada/WhatsApp)</td><td>0 min (automático)</td></tr>
+        <tr><td>Tiempo para gestionar una modificación del cliente</td><td>~10 min (varios mensajes)</td><td>0 min (formulario del cliente)</td></tr>
+        <tr><td>Visión del estado global de proyectos</td><td>Inexistente</td><td>Dashboard en tiempo real</td></tr>
+        <tr><td>Historial de cambios del cliente</td><td>Ninguno</td><td>Registro completo con timestamps</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ══════════ S7: USO RESPONSABLE ══════════ -->
+  <section class="seccion s7" id="s7">
+    <div class="seccion-header">
+      <span class="seccion-numero">07</span>
+      <h2 class="seccion-titulo">Uso Responsable de la IA</h2>
+      <div class="seccion-linea"></div>
+    </div>
+
+    <h4>Riesgos identificados</h4>
+    <table>
+      <thead><tr><th>Riesgo</th><th>Impacto</th><th>Medida de control</th></tr></thead>
+      <tbody>
+        <tr><td>Pérdida de datos (localStorage)</td><td>Alto</td><td>Función de exportación JSON para backups manuales</td></tr>
+        <tr><td>Acceso no autorizado al portal del cliente</td><td>Medio</td><td>Token aleatorio de 32 caracteres (difícil de adivinar)</td></tr>
+        <tr><td>Errores en el código generado por IA</td><td>Medio</td><td>Revisión y prueba manual de cada funcionalidad</td></tr>
+        <tr><td>Dependencia de n8n/Docker</td><td>Bajo</td><td>La app funciona completamente sin n8n; es una mejora opcional</td></tr>
+        <tr><td>Datos personales del cliente en local</td><td>Medio</td><td>No se recomienda introducir datos sensibles en el MVP</td></tr>
+      </tbody>
+    </table>
+
+    <h4>Supervisión humana</h4>
+    <p>Ninguna notificación se envía sin que el profesional haya tomado una acción deliberada (cambiar la fase manualmente). El sistema no toma decisiones autónomas: es una herramienta de apoyo, no un sustituto del criterio profesional.</p>
+
+    <h4>Transparencia</h4>
+    <p>El portal del cliente muestra claramente que es un sistema de gestión de MediaFlow. No hay elementos ocultos ni se recopilan datos más allá de los necesarios para la gestión del encargo.</p>
+  </section>
+
+  <!-- ══════════ S8: HOJA DE RUTA ══════════ -->
+  <section class="seccion s8" id="s8">
+    <div class="seccion-header">
+      <span class="seccion-numero">08</span>
+      <h2 class="seccion-titulo">Plan de Implantación y Hoja de Ruta</h2>
+      <div class="seccion-linea"></div>
+    </div>
+
+    <h4>Pasos para llevar la solución a un entorno real</h4>
+    <ol>
+      <li>Migrar el almacenamiento de localStorage a una base de datos en la nube (Firebase o Supabase).</li>
+      <li>Añadir autenticación básica para el panel del profesional.</li>
+      <li>Configurar el flujo n8n completo para envío real de emails/SMS.</li>
+      <li>Desplegar en GitHub Pages, Vercel o Netlify para acceso desde cualquier dispositivo.</li>
+      <li>Configurar la URL base en los ajustes para que los enlaces del cliente funcionen en producción.</li>
+    </ol>
+
+    <h4>Hoja de ruta de mejoras futuras</h4>
+    <table>
+      <thead><tr><th>Versión</th><th>Mejora</th><th>Objetivo</th></tr></thead>
+      <tbody>
+        <tr><td>v1.1</td><td>Sincronización en la nube (Firebase)</td><td>Datos persistentes y acceso multidispositivo</td></tr>
+        <tr><td>v1.2</td><td>Envío real de email desde n8n (SMTP/SendGrid)</td><td>Notificaciones reales sin configuración técnica</td></tr>
+        <tr><td>v1.3</td><td>Galería de entregables por proyecto</td><td>Adjuntar y compartir archivos directamente</td></tr>
+        <tr><td>v2.0</td><td>App móvil PWA</td><td>Usar desde el móvil en el campo</td></tr>
+        <tr><td>v2.1</td><td>Facturación automática al llegar a "Editado"</td><td>Generación automática de presupuesto/factura PDF</td></tr>
+        <tr><td>v3.0</td><td>Panel multiusuario para equipos</td><td>Gestión colaborativa si hay más fotógrafos</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ══════════ S9: ENTREGA Y CONCLUSIÓN ══════════ -->
+  <section class="seccion s9" id="s9">
+    <div class="seccion-header">
+      <span class="seccion-numero">09</span>
+      <h2 class="seccion-titulo">Entrega y Conclusión</h2>
+      <div class="seccion-linea"></div>
+    </div>
+
+    <h4>Componentes entregados</h4>
+    <table>
+      <thead><tr><th>Archivo</th><th>Descripción</th></tr></thead>
+      <tbody>
+        <tr><td><code>index.html</code></td><td>Panel principal del profesional</td></tr>
+        <tr><td><code>client.html</code></td><td>Portal del cliente (acceso por token)</td></tr>
+        <tr><td><code>css/style.css</code></td><td>Sistema de diseño completo</td></tr>
+        <tr><td><code>js/storage.js</code></td><td>Capa de datos (localStorage + CRUD)</td></tr>
+        <tr><td><code>js/notifications.js</code></td><td>Toasts + integración n8n</td></tr>
+        <tr><td><code>js/projects.js</code></td><td>Lógica y renderizado de proyectos</td></tr>
+        <tr><td><code>js/app.js</code></td><td>Orquestador principal (vistas, filtros, modales)</td></tr>
+        <tr><td><code>js/client.js</code></td><td>Lógica del portal del cliente</td></tr>
+        <tr><td><code>prompt_inicial.md</code></td><td>Prompt original del alumno (sin modificar)</td></tr>
+        <tr><td><code>memoria/memoria_final.html</code></td><td>Este documento</td></tr>
+      </tbody>
+    </table>
+
+    <h4>Conclusión</h4>
+    <div class="resumen-hero">
+      <p>Este proyecto demuestra que con un prompt descriptivo, honesto y detallado, es posible construir una solución web funcional y premium en una sola sesión de trabajo asistido por IA. <strong>MediaFlow</strong> no es un ejercicio teórico: resuelve un problema real que genera estrés cotidiano a su creador.</p>
+      <br/>
+      <p>El uso de Google Antigravity CLI como copiloto de desarrollo permitió generar código limpio, bien comentado y modular, con una arquitectura razonada y un diseño visual profesional, sin necesidad de conocimientos previos de programación. La integración con n8n demuestra además que la IA puede conectar herramientas ya instaladas de forma natural, ampliando el valor del MVP sin complejidad adicional.</p>
+      <br/>
+      <p>El alumno aprendió que <strong>la clave del Vibe Coding no está en saber programar, sino en saber explicar el problema</strong>: con claridad, contexto y detalle, la IA hace el resto.</p>
+    </div>
+  </section>
+
+</div><!-- /documento -->
+</body>
+</html>

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediaFlow — Gestión de Proyectos Audiovisuales</title>
+  <meta name="description" content="Panel de gestión de proyectos de fotografía y vídeo para profesionales de prensa y eventos. Controla fases, clientes y notificaciones en un solo lugar." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎥</text></svg>" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- ════════════════════════════════════════════
+     LAYOUT PRINCIPAL
+════════════════════════════════════════════ -->
+<div class="app-layout">
+
+  <!-- ── SIDEBAR ── -->
+  <aside class="sidebar" id="sidebar" role="navigation" aria-label="Menú principal">
+
+    <div class="sidebar__logo">
+      <span class="sidebar__logo-icono">🎥</span>
+      <span class="sidebar__logo-texto">MediaFlow</span>
+    </div>
+
+    <nav class="sidebar__nav">
+      <div class="nav__item nav__item--activo" data-vista="dashboard" role="button" tabindex="0" aria-label="Ir al dashboard">
+        <span class="nav__item-icono">📊</span>
+        <span>Dashboard</span>
+      </div>
+
+      <div class="nav__item" data-vista="proyectos" role="button" tabindex="0" aria-label="Ver todos los proyectos">
+        <span class="nav__item-icono">📁</span>
+        <span>Proyectos</span>
+      </div>
+
+      <div class="nav__item" data-vista="notificaciones" role="button" tabindex="0" aria-label="Ver notificaciones">
+        <span class="nav__item-icono">🔔</span>
+        <div class="nav__notif-badge">
+          <span>Notificaciones</span>
+          <span id="notif-badge" aria-live="polite"></span>
+        </div>
+      </div>
+
+      <div class="nav__item" data-vista="ajustes" role="button" tabindex="0" aria-label="Configurar ajustes">
+        <span class="nav__item-icono">⚙️</span>
+        <span>Ajustes</span>
+      </div>
+    </nav>
+
+    <div class="sidebar__footer">
+      <p>MediaFlow v1.0</p>
+      <p>Proyecto Final — Antigravity</p>
+    </div>
+  </aside>
+
+  <!-- ── CONTENIDO PRINCIPAL ── -->
+  <div class="main-wrapper">
+
+    <!-- Topbar -->
+    <header class="topbar" role="banner">
+      <button id="btn-toggle-sidebar" aria-label="Abrir menú lateral">☰</button>
+      <span class="topbar__titulo">Panel del Profesional</span>
+      <div class="topbar__acciones">
+        <button class="btn btn--primary" id="btn-nuevo-proyecto" onclick="abrirFormularioNuevo()" aria-label="Crear nuevo proyecto">
+          ➕ Nuevo Proyecto
+        </button>
+      </div>
+    </header>
+
+    <!-- Área de contenido dinámico -->
+    <main id="main-content" role="main" aria-live="polite">
+      <!-- El contenido se renderiza dinámicamente con JS -->
+    </main>
+
+  </div><!-- /main-wrapper -->
+</div><!-- /app-layout -->
+
+<!-- ════════════════════════════════════════════
+     MODAL: DETALLE DEL PROYECTO
+════════════════════════════════════════════ -->
+<div class="modal" id="modal-detalle" role="dialog" aria-modal="true" aria-labelledby="modal-detalle-titulo">
+  <div class="modal__backdrop"></div>
+  <div class="modal__caja">
+    <div class="modal__header">
+      <h2 class="modal__titulo" id="modal-detalle-titulo">Detalle del Proyecto</h2>
+      <button class="modal__cerrar" onclick="cerrarModal('modal-detalle')" aria-label="Cerrar">×</button>
+    </div>
+    <div id="modal-detalle-content">
+      <!-- Contenido generado dinámicamente -->
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════
+     MODAL: FORMULARIO CREAR/EDITAR PROYECTO
+════════════════════════════════════════════ -->
+<div class="modal" id="modal-formulario" role="dialog" aria-modal="true" aria-labelledby="form-proyecto-titulo-header">
+  <div class="modal__backdrop"></div>
+  <div class="modal__caja">
+    <div class="modal__header">
+      <h2 class="modal__titulo" id="form-proyecto-titulo-header">➕ Nuevo Proyecto</h2>
+      <button class="modal__cerrar" onclick="cerrarModal('modal-formulario')" aria-label="Cerrar">×</button>
+    </div>
+
+    <form id="form-proyecto" novalidate>
+      <!-- Campo oculto para el ID en edición -->
+      <input type="hidden" id="form-proyecto-id" />
+
+      <div class="form-proyecto-grid">
+
+        <!-- Título -->
+        <div class="form-grupo form-grupo--full">
+          <label for="form-titulo">📋 Título del proyecto *</label>
+          <input type="text" id="form-titulo" class="form-input"
+            placeholder="Ej: Rueda de prensa Ayuntamiento" required />
+        </div>
+
+        <!-- Tipo -->
+        <div class="form-grupo">
+          <label for="form-tipo">🎭 Tipo de encargo</label>
+          <select id="form-tipo" class="form-input">
+            <option value="rueda_prensa">🎙️ Rueda de Prensa</option>
+            <option value="evento">🎪 Evento</option>
+            <option value="noticia">📰 Noticia</option>
+            <option value="otro">📌 Otro</option>
+          </select>
+        </div>
+
+        <!-- Fecha -->
+        <div class="form-grupo">
+          <label for="form-fecha">📅 Fecha del encargo</label>
+          <input type="date" id="form-fecha" class="form-input" />
+        </div>
+
+        <!-- Hora -->
+        <div class="form-grupo">
+          <label for="form-hora">🕐 Hora</label>
+          <input type="time" id="form-hora" class="form-input" />
+        </div>
+
+        <!-- Localización -->
+        <div class="form-grupo form-grupo--full">
+          <label for="form-localizacion">📍 Localización</label>
+          <input type="text" id="form-localizacion" class="form-input"
+            placeholder="Ej: Sala de Prensa, Casa de la Villa, Madrid" />
+        </div>
+
+        <!-- Descripción -->
+        <div class="form-grupo form-grupo--full">
+          <label for="form-descripcion">📝 Descripción / Peticiones del cliente</label>
+          <textarea id="form-descripcion" class="form-input"
+            placeholder="Describe los requisitos, materiales necesarios, entregables, etc."
+            rows="3"></textarea>
+        </div>
+
+        <!-- Separador cliente -->
+        <div class="form-grupo form-grupo--full">
+          <h4 style="color:var(--text-secundario); font-size:13px; padding-top:8px; border-top:1px solid var(--borde);">
+            👤 Datos del cliente
+          </h4>
+        </div>
+
+        <!-- Nombre cliente -->
+        <div class="form-grupo">
+          <label for="form-cliente-nombre">Nombre / Empresa</label>
+          <input type="text" id="form-cliente-nombre" class="form-input"
+            placeholder="Ej: Ayuntamiento de Madrid" />
+        </div>
+
+        <!-- Email cliente -->
+        <div class="form-grupo">
+          <label for="form-cliente-email">Email del cliente</label>
+          <input type="email" id="form-cliente-email" class="form-input"
+            placeholder="cliente@empresa.com" />
+        </div>
+
+        <!-- Teléfono cliente -->
+        <div class="form-grupo">
+          <label for="form-cliente-telefono">Teléfono</label>
+          <input type="tel" id="form-cliente-telefono" class="form-input"
+            placeholder="+34 600 000 000" />
+        </div>
+
+        <!-- Notas internas -->
+        <div class="form-grupo form-grupo--full">
+          <label for="form-notas">🔒 Notas internas (solo las ves tú)</label>
+          <textarea id="form-notas" class="form-input"
+            placeholder="Formato de entrega, presupuesto, instrucciones especiales..."
+            rows="2"></textarea>
+        </div>
+
+      </div><!-- /form-proyecto-grid -->
+
+      <div class="form-proyecto-footer">
+        <button type="button" class="btn btn--ghost" onclick="cerrarModal('modal-formulario')">
+          Cancelar
+        </button>
+        <button type="submit" class="btn btn--primary">
+          💾 Guardar proyecto
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════
+     CONTENEDOR DE TOASTS
+════════════════════════════════════════════ -->
+<div id="toast-container" aria-live="polite" aria-atomic="false"></div>
+
+<!-- ════════════════════════════════════════════
+     SCRIPTS (orden de dependencias)
+════════════════════════════════════════════ -->
+<script src="js/storage.js"></script>
+<script src="js/notifications.js"></script>
+<script src="js/projects.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>
